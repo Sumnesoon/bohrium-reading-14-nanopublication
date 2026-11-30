@@ -1,0 +1,19 @@
+integrity: 20 files verified, 0 missing, 0 drifted
+{
+  "checks": 50,
+  "passed": 50,
+  "failed": 0,
+  "failures": []
+}
+{
+  "root": "C:\\Users\\鑹炬辰鑿瞈\AppData\\Local\\Temp\\np-reproduce-x7dzeaa4\\skill",
+  "files": 28,
+  "text_files": 28,
+  "bytes": 271137,
+  "limits_ok": true,
+  "errors": [],
+  "warnings": [
+    "frontmatter name 'nanopublication-claims' differs from directory 'skill'"
+  ]
+}
+wrote results/selfcheck.json (ok=True) and results/skill_manifest.json in 32.63s

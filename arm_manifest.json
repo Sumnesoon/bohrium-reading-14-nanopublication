@@ -1,0 +1,100 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "阅读14｜Nanopublication — nanopublication-claims skill (atomic assertions with bound evidence)",
+    "challenge_id": "product-arena-09-0e8befd4"
+  },
+  "entrypoint": "src/reproduce.py",
+  "entrypoint_args": [],
+  "environment": {
+    "dependencies": "requirements.txt",
+    "python_version": ">=3.8",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 0.5
+  },
+  "execution": {
+    "log_path": "results/run.log",
+    "exit_code": 0,
+    "ran_at": "2026-11-30T12:06:14Z",
+    "wall_time_s": 32.63,
+    "ran_by": "agent:lead (DeepSeek Harness)",
+    "artifacts": [
+      {
+        "id": "selfcheck",
+        "path": "results/selfcheck.json",
+        "type": "metric",
+        "format": "json",
+        "checksum_sha256": "c605c7f64e1fd9d71b2d138da262034d9b3af6555eabf851532c6bb8ab328f6e"
+      },
+      {
+        "id": "skill_manifest",
+        "path": "results/skill_manifest.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "d1a9fc75d584cc3770d70c47c2d7b4e72cca9de6ddc5b896dc9218a6556ddaea"
+      },
+      {
+        "id": "run_log",
+        "path": "results/run.log",
+        "type": "log",
+        "format": "txt",
+        "checksum_sha256": "3ecb98d181756dd8020478152cee36ef40b1eca80c821e81c1dd3e1ec8e26d2b"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "skill package self-check",
+      "type": "metric",
+      "produced_by": [
+        "selfcheck"
+      ],
+      "path": "results/selfcheck.json",
+      "comparison_method": "exact_match",
+      "expected_value": {
+        "ok": true
+      }
+    },
+    {
+      "name": "skill file manifest",
+      "type": "data",
+      "produced_by": [
+        "skill_manifest"
+      ],
+      "path": "results/skill_manifest.json",
+      "comparison_method": "json_diff"
+    },
+    {
+      "name": "run log",
+      "type": "log",
+      "produced_by": [
+        "run_log"
+      ],
+      "path": "results/run.log",
+      "comparison_method": "exact_match"
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "trace": "trace/trace.jsonl",
+  "data_sources": [
+    {
+      "name": "skill package (this bundle)",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "size_bytes": 15750
+    },
+    {
+      "name": "controlled relation vocabulary",
+      "path": "assets/relations.json",
+      "license": "MIT",
+      "size_bytes": 13864
+    }
+  ],
+  "handoff": {
+    "status": "partial",
+    "next_suggestion": "Review the skill against the platform's three fixed cases; the package self-check and demo run are included, but no official case output is claimed here.",
+    "hypothesis": "Atomic assertion records with exact character anchors, a closed relation vocabulary and contract validation reduce manual splitting and re-checking when an agent reads a paper."
+  }
+}

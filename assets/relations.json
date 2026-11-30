@@ -1,0 +1,338 @@
+{
+  "vocabulary": "nanopub-claims/relations",
+  "version": "1.0.0",
+  "description": "Controlled relation vocabulary for scientific assertions. Every assertion uses exactly one relation id from this list (or records relation_outside_vocabulary in its flags). The list is intentionally small: a claim that needs a relation not present here is usually two claims or a claim whose relation is really 'reports'.",
+  "subject_types": [
+    "method",
+    "model",
+    "system",
+    "dataset",
+    "metric",
+    "phenomenon",
+    "theory",
+    "task",
+    "setting",
+    "component",
+    "result",
+    "claim"
+  ],
+  "object_types": [
+    "method",
+    "model",
+    "system",
+    "dataset",
+    "metric",
+    "phenomenon",
+    "theory",
+    "task",
+    "setting",
+    "component",
+    "result",
+    "value",
+    "quantity",
+    "limitation",
+    "claim"
+  ],
+  "relations": [
+    {
+      "id": "improves",
+      "uri": "https://w3id.org/nanopub-claims/relation/improves",
+      "label_en": "improves",
+      "label_zh": "改善",
+      "direction": "positive",
+      "inverse": "is_improved_by",
+      "notes": "Quality/efficiency gain on a named metric and setting. Put the metric and setting in qualifiers; never let them hide inside the object label.",
+      "example": "RefreshKV improves ROUGE-L over SnapKV on QMSum at 16K context."
+    },
+    {
+      "id": "reduces",
+      "uri": "https://w3id.org/nanopub-claims/relation/reduces",
+      "label_en": "reduces",
+      "label_zh": "降低",
+      "direction": "negative",
+      "inverse": "is_reduced_by",
+      "notes": "For lower-is-better quantities (memory, latency, error). The object should carry the quantity and its value in object.value.",
+      "example": "RefreshKV reduces decoding latency by 2.9x versus full attention."
+    },
+    {
+      "id": "increases",
+      "uri": "https://w3id.org/nanopub-claims/relation/increases",
+      "label_en": "increases",
+      "label_zh": "提高",
+      "direction": "positive",
+      "inverse": "is_increased_by",
+      "notes": "For higher-is-better quantities (accuracy, throughput, recall).",
+      "example": "Dynamic stride increases effective context coverage on long outputs."
+    },
+    {
+      "id": "decreases",
+      "uri": "https://w3id.org/nanopub-claims/relation/decreases",
+      "label_en": "decreases",
+      "label_zh": "下降",
+      "direction": "negative",
+      "inverse": "is_decreased_by",
+      "notes": "Use when the paper reports a drop, including a drop the authors treat as a cost.",
+      "example": "Accuracy decreases when the cache budget is halved."
+    },
+    {
+      "id": "outperforms",
+      "uri": "https://w3id.org/nanopub-claims/relation/outperforms",
+      "label_en": "outperforms",
+      "label_zh": "优于",
+      "direction": "comparative",
+      "inverse": "is_outperformed_by",
+      "notes": "Only for an explicit head-to-head comparison in the paper. Name the baseline in object.label and the metric in qualifiers.",
+      "example": "RefreshKV outperforms SnapKV on RULER at 32K."
+    },
+    {
+      "id": "is_outperformed_by",
+      "uri": "https://w3id.org/nanopub-claims/relation/is_outperformed_by",
+      "label_en": "is outperformed by",
+      "label_zh": "劣于",
+      "direction": "comparative",
+      "inverse": "outperforms",
+      "notes": "Use when the paper reports that the proposed method loses to a baseline; do not flip it silently.",
+      "example": "RefreshKV is outperformed by full attention on short-context tasks."
+    },
+    {
+      "id": "achieves",
+      "uri": "https://w3id.org/nanopub-claims/relation/achieves",
+      "label_en": "achieves",
+      "label_zh": "达到",
+      "direction": "positive",
+      "inverse": "is_achieved_by",
+      "notes": "For a reported absolute number (score, F1, throughput). Put the number in object.value.",
+      "example": "RefreshKV achieves 52% of full-attention F1 on HTML-to-TSV."
+    },
+    {
+      "id": "requires",
+      "uri": "https://w3id.org/nanopub-claims/relation/requires",
+      "label_en": "requires",
+      "label_zh": "需要",
+      "direction": "dependency",
+      "inverse": "is_required_by",
+      "notes": "Preconditions and resource requirements. Qualifiers should carry the amount when the paper gives one.",
+      "example": "RefreshKV requires a full KV cache of the same size as vanilla attention."
+    },
+    {
+      "id": "enables",
+      "uri": "https://w3id.org/nanopub-claims/relation/enables",
+      "label_en": "enables",
+      "label_zh": "使能",
+      "direction": "causal",
+      "inverse": "is_enabled_by",
+      "notes": "Capability that becomes possible. Prefer this over 'allows' so the vocabulary stays small.",
+      "example": "Keeping a full KV cache enables long-output generation without permanent eviction."
+    },
+    {
+      "id": "causes",
+      "uri": "https://w3id.org/nanopub-claims/relation/causes",
+      "label_en": "causes",
+      "label_zh": "导致",
+      "direction": "causal",
+      "inverse": "is_caused_by",
+      "notes": "The paper must state or test the causal link; a correlation stays correlates_with.",
+      "example": "Permanent eviction causes rapid quality collapse on long outputs."
+    },
+    {
+      "id": "correlates_with",
+      "uri": "https://w3id.org/nanopub-claims/relation/correlates_with",
+      "label_en": "correlates with",
+      "label_zh": "相关",
+      "direction": "associative",
+      "inverse": "correlates_with",
+      "notes": "Association only. Never upgrade to causes without an intervention reported in the paper.",
+      "example": "Effective stride correlates with layer depth."
+    },
+    {
+      "id": "uses",
+      "uri": "https://w3id.org/nanopub-claims/relation/uses",
+      "label_en": "uses",
+      "label_zh": "使用",
+      "direction": "structural",
+      "inverse": "is_used_by",
+      "notes": "Method/data dependency as implemented, not as motivated.",
+      "example": "RefreshKV uses Flash Attention for both attention modes."
+    },
+    {
+      "id": "proposes",
+      "uri": "https://w3id.org/nanopub-claims/relation/proposes",
+      "label_en": "proposes",
+      "label_zh": "提出",
+      "direction": "structural",
+      "inverse": "is_proposed_by",
+      "notes": "Contribution claims. One proposal per assertion; do not bundle the mechanism into the object.",
+      "example": "The paper proposes a query-similarity trigger for cache refresh."
+    },
+    {
+      "id": "evaluates_on",
+      "uri": "https://w3id.org/nanopub-claims/relation/evaluates_on",
+      "label_en": "evaluates on",
+      "label_zh": "在…上评测",
+      "direction": "scope",
+      "inverse": "is_evaluated_by",
+      "notes": "Scope claims: which benchmarks, models or contexts were actually run.",
+      "example": "The method is evaluated on 13 RULER tasks at 32K context."
+    },
+    {
+      "id": "reports",
+      "uri": "https://w3id.org/nanopub-claims/relation/reports",
+      "label_en": "reports",
+      "label_zh": "报告",
+      "direction": "reporting",
+      "inverse": "is_reported_by",
+      "notes": "Fallback when the paper states a value but the underlying relation is not tested (e.g. a table row). Keeps provenance honest.",
+      "example": "The paper reports perplexity 2.32 for RefreshKV on Arxiv."
+    },
+    {
+      "id": "measures",
+      "uri": "https://w3id.org/nanopub-claims/relation/measures",
+      "label_en": "measures",
+      "label_zh": "测量",
+      "direction": "measurement",
+      "inverse": "is_measured_by",
+      "notes": "Metric definition claims: which quantity a metric operationalises.",
+      "example": "Valid chain length measures how far a method can reuse generated keys."
+    },
+    {
+      "id": "defined_as",
+      "uri": "https://w3id.org/nanopub-claims/relation/defined_as",
+      "label_en": "is defined as",
+      "label_zh": "定义为",
+      "direction": "definition",
+      "inverse": "defines",
+      "notes": "Definitions and formulas. Include symbol definitions in qualifiers.",
+      "example": "Chain-of-key score is defined as valid chain length divided by target length T."
+    },
+    {
+      "id": "limits",
+      "uri": "https://w3id.org/nanopub-claims/relation/limits",
+      "label_en": "limits",
+      "label_zh": "限制",
+      "direction": "limitation",
+      "inverse": "is_limited_by",
+      "notes": "Only for limitations the authors state. Reviewer-inferred limitations belong in uncertainty, not in an assertion.",
+      "example": "The evaluation limits claims to contexts up to 32K."
+    },
+    {
+      "id": "assumes",
+      "uri": "https://w3id.org/nanopub-claims/relation/assumes",
+      "label_en": "assumes",
+      "label_zh": "假设",
+      "direction": "condition",
+      "inverse": "is_assumed_by",
+      "notes": "Explicit preconditions. This is where restricted scope belongs instead of being dropped.",
+      "example": "The refresh threshold assumes queries drift slowly within a stride window."
+    },
+    {
+      "id": "generalizes_to",
+      "uri": "https://w3id.org/nanopub-claims/relation/generalizes_to",
+      "label_en": "generalizes to",
+      "label_zh": "泛化到",
+      "direction": "scope",
+      "inverse": "is_generalized_by",
+      "notes": "Cross-model or cross-domain transfer the paper actually tests.",
+      "example": "The trigger generalizes to Qwen2-7B with a different threshold."
+    },
+    {
+      "id": "replaces",
+      "uri": "https://w3id.org/nanopub-claims/relation/replaces",
+      "label_en": "replaces",
+      "label_zh": "替代",
+      "direction": "structural",
+      "inverse": "is_replaced_by",
+      "notes": "Component substitution, e.g. eviction replaced by refresh.",
+      "example": "Refresh replaces permanent eviction with periodic refresh."
+    },
+    {
+      "id": "extends",
+      "uri": "https://w3id.org/nanopub-claims/relation/extends",
+      "label_en": "extends",
+      "label_zh": "扩展",
+      "direction": "structural",
+      "inverse": "is_extended_by",
+      "notes": "Builds on a prior method or benchmark.",
+      "example": "The work extends the SnapKV eviction rule with a refresh step."
+    },
+    {
+      "id": "contradicts",
+      "uri": "https://w3id.org/nanopub-claims/relation/contradicts",
+      "label_en": "contradicts",
+      "label_zh": "与…矛盾",
+      "direction": "conflict",
+      "inverse": "is_contradicted_by",
+      "notes": "Use when the paper itself contradicts an earlier statement; record both evidence spans and the conflict in uncertainty.",
+      "example": "The ablation contradicts the claim that the gain comes from extra full-attention steps."
+    },
+    {
+      "id": "equivalent_to",
+      "uri": "https://w3id.org/nanopub-claims/relation/equivalent_to",
+      "label_en": "is equivalent to",
+      "label_zh": "等价于",
+      "direction": "equivalence",
+      "inverse": "equivalent_to",
+      "notes": "Degenerate configurations and equivalences (e.g. no-refresh reduces to an existing method).",
+      "example": "Without refresh, the method is equivalent to SnapKV."
+    },
+    {
+      "id": "mitigates",
+      "uri": "https://w3id.org/nanopub-claims/relation/mitigates",
+      "label_en": "mitigates",
+      "label_zh": "缓解",
+      "direction": "causal",
+      "inverse": "is_mitigated_by",
+      "notes": "For a failure mode that is reduced but not removed; keep 'eliminates' for complete removal.",
+      "example": "Periodic refresh mitigates quality collapse on long outputs."
+    },
+    {
+      "id": "eliminates",
+      "uri": "https://w3id.org/nanopub-claims/relation/eliminates",
+      "label_en": "eliminates",
+      "label_zh": "消除",
+      "direction": "causal",
+      "inverse": "is_eliminated_by",
+      "notes": "Reserved for complete removal; the paper must say so.",
+      "example": "The full cache eliminates the need to re-read evicted tokens."
+    },
+    {
+      "id": "is_bounded_by",
+      "uri": "https://w3id.org/nanopub-claims/relation/is_bounded_by",
+      "label_en": "is bounded by",
+      "label_zh": "受限于",
+      "direction": "constraint",
+      "inverse": "bounds",
+      "notes": "Theoretical or empirical bounds, including memory budgets.",
+      "example": "Total memory is bounded by the full KV cache size."
+    },
+    {
+      "id": "related_to",
+      "uri": "https://w3id.org/nanopub-claims/relation/related_to",
+      "label_en": "is related to",
+      "label_zh": "与…相关",
+      "direction": "unspecified",
+      "inverse": "related_to",
+      "notes": "Escape hatch that always triggers relation_outside_vocabulary review. Prefer a precise relation.",
+      "example": "Not recommended; split the assertion instead."
+    },
+    {
+      "id": "recovers",
+      "uri": "https://w3id.org/nanopub-claims/relation/recovers",
+      "label_en": "recovers",
+      "label_zh": "恢复",
+      "direction": "positive",
+      "inverse": "is_recovered_by",
+      "notes": "A fraction or level of a reference performance that is restored. Put the percentage in object.value and the reference in qualifiers.",
+      "example": "RefreshKV recovers 52% of full-attention F1 on HTML-to-TSV."
+    },
+    {
+      "id": "fails_on",
+      "uri": "https://w3id.org/nanopub-claims/relation/fails_on",
+      "label_en": "fails on",
+      "label_zh": "在…上失效",
+      "direction": "negative",
+      "inverse": "is_failed_by",
+      "notes": "Baseline or method collapse on a named task; keep the reported value in object.value (0 F1 is not the same as 'poor').",
+      "example": "SnapKV fails on HTML-to-TSV with an F1 of 0."
+    }
+  ]
+}

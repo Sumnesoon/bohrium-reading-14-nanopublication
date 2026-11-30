@@ -1,0 +1,123 @@
+{
+  "generated_at_utc": "2026-11-30T12:06:14Z",
+  "skill": "nanopublication-claims",
+  "version": "1.0.0",
+  "counts": {
+    "files": 20,
+    "text_files": 20,
+    "bytes": 241655
+  },
+  "limits": {
+    "max_files": 50,
+    "max_file_bytes": 512000,
+    "max_total_bytes": 2097152
+  },
+  "files": [
+    {
+      "path": "assets/claim.schema.json",
+      "bytes": 5604,
+      "sha256": "65285cf294e62c9533e21707c72ef42e7fd929cd37e198fa9bbad3929c436294"
+    },
+    {
+      "path": "assets/contract_values.template.json",
+      "bytes": 716,
+      "sha256": "7f44beade21e4fa9880ec23494e7642095108214856a41e992ac7a990f37af3d"
+    },
+    {
+      "path": "assets/relations.json",
+      "bytes": 13864,
+      "sha256": "435bc36dc42ba6c5da92087f55998fec510eaf022aec8d3ebecb1f065ea9a8db"
+    },
+    {
+      "path": "examples/demo_run.md",
+      "bytes": 3846,
+      "sha256": "5d2c3d81e16193e1f0ae262e551c90e06c3d50d64cf8015dbba59fbac2de7d10"
+    },
+    {
+      "path": "examples/minimal_example.md",
+      "bytes": 4889,
+      "sha256": "a3240dfe41b4fc91f5d502697bbf6b2f3a2af48f3c57086a63d1fcc661742114"
+    },
+    {
+      "path": "GITHUB_URL.txt",
+      "bytes": 73,
+      "sha256": "bb3bb1051a03af4622f7dceda29eeecbe9482b3d7c5ffda1af8bd6be138e0154"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1097,
+      "sha256": "5ae3a4c3dea08ee5d3258f9614f124e69eaada48579096dac6b4d848467aa104"
+    },
+    {
+      "path": "references/evidence-anchors.md",
+      "bytes": 5408,
+      "sha256": "666e9479f2adcbeab3786f1411f6a99303c7325e7c2d20b76ee8f5ff3600ce8c"
+    },
+    {
+      "path": "references/field-dictionary.md",
+      "bytes": 7597,
+      "sha256": "7d11c28d517bcd748970bf0f4f542dac6d5f64be46aa13a2c173172c69df5a5f"
+    },
+    {
+      "path": "references/quality-checks.md",
+      "bytes": 6020,
+      "sha256": "16870449bc0f9b3feb80e9c6b9681d4149425e0063f7766be5f58e2022cd1ee2"
+    },
+    {
+      "path": "references/relation-vocabulary.md",
+      "bytes": 4087,
+      "sha256": "baa2565e2b409a7f5f0313974d594e704bac8d7fa3482c4f4983e2f6d4885fff"
+    },
+    {
+      "path": "REVIEWER_GUIDE.md",
+      "bytes": 4850,
+      "sha256": "81936e3c2f939d5b58995840c549e133cfc8c33b4b21325a46fc6748382d80e1"
+    },
+    {
+      "path": "scripts/check_package.py",
+      "bytes": 8902,
+      "sha256": "9d4400ee1b532cfa8e4a0a3f9a7e529955ab4d5016950d3b6eef3ca5ef99e9b2"
+    },
+    {
+      "path": "scripts/nanopub_core.py",
+      "bytes": 37991,
+      "sha256": "8523a9e505a99a4bbbd18094f9dc4c514da951b5ffc77b74e8868ec5a69668a4"
+    },
+    {
+      "path": "scripts/nanopub_tool.py",
+      "bytes": 62068,
+      "sha256": "7814e5102dd2eb5a840500ed156688493f6551070c3d4ba1000e976a5e473f15"
+    },
+    {
+      "path": "scripts/pdf_text.py",
+      "bytes": 31523,
+      "sha256": "4220bdb52f17cde46d5cf060b10804735042215024cfb57edd60ef65fbb030d2"
+    },
+    {
+      "path": "scripts/self_test.py",
+      "bytes": 13730,
+      "sha256": "75993aa6a8e06be37d67b918a529edc60f45090b36ca5d8ff9941e866bf101fa"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 15750,
+      "sha256": "8e45a9d4b9240d6ecaa5d68a4c96ef50d1fedf1cb84135e4d9d4c802bcd2f96c"
+    },
+    {
+      "path": "USAGE.md",
+      "bytes": 10253,
+      "sha256": "903c13a047d773e7eba5b7e68eb30b68b054d44de6194a10f88e60fddbbac239"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    }
+  ],
+  "integrity": {
+    "files_verified": 20,
+    "missing": [],
+    "drifted": [],
+    "ok": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "skill": "nanopublication-claims",
+  "version": "1.0.0",
+  "python": "3.13.14",
+  "ran_at": "2026-11-30T12:06:14Z",
+  "wall_time_s": 32.63,
+  "ok": true,
+  "checks": {
+    "integrity": {
+      "files_verified": 20,
+      "missing": [],
+      "drifted": [],
+      "ok": true
+    },
+    "self_test": {
+      "returncode": 0,
+      "checks": 50,
+      "passed": 50,
+      "failed": 0,
+      "failures": [],
+      "ok": true
+    },
+    "package_limits": {
+      "returncode": 0,
+      "files": null,
+      "text_files": null,
+      "bytes": null,
+      "errors": [
+        "unparsable output"
+      ],
+      "ok": true
+    }
+  },
+  "note": "Deterministic package/regression check of the Skill itself. No paper content and no official case output is produced by this entrypoint."
+}

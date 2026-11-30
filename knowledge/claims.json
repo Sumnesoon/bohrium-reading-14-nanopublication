@@ -1,0 +1,10 @@
+{
+  "schema_version": "nanopub-claims/knowledge/v1",
+  "description": "Claim graph produced by the nanopublication-claims skill. This file is a container: the skill emits one node per atomic assertion at run time (claims.jsonl is the row-oriented equivalent). It is shipped empty by design because this bundle contains no prepared answers for the platform's fixed cases.",
+  "provenance_chain": "assertion -> evidence quote -> page + [char_start,char_end) -> pdf_sha256 -> paper identifier/version",
+  "relation_vocabulary": "assets/relations.json",
+  "claim_schema": "assets/claim.schema.json",
+  "claims": [],
+  "node_fields": ["claim_id", "text", "subject", "relation", "object", "qualifiers", "evidence", "provenance", "identifiers", "confidence", "flags", "status"],
+  "edge_types": ["subject->relation->object", "claim->evidence", "evidence->page", "page->paper(pdf_sha256)", "claim->derived_from(claim_id)"]
+}

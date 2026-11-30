@@ -1,0 +1,83 @@
+{
+  "deviations_from_paper": [],
+  "envelope": [
+    {
+      "param": "paper pages",
+      "min": 1,
+      "max": 60,
+      "unit": "pages",
+      "tested": true
+    },
+    {
+      "param": "assertions per paper",
+      "min": 0,
+      "max": 200,
+      "unit": "claims",
+      "tested": true
+    },
+    {
+      "param": "contract required fields",
+      "min": 0,
+      "max": 20,
+      "unit": "fields",
+      "tested": true
+    },
+    {
+      "param": "evidence candidates per assertion",
+      "min": 1,
+      "max": 3,
+      "unit": "spans",
+      "tested": true
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "PDF has no text layer (scanned or image-only)",
+      "symptom": "extract recovers 0 characters, so no assertion can be bound; the tool reports extraction_unavailable and the run stays partial/unable until an OCR pass or platform pdf-text-tool records are ingested",
+      "evidence_artifact": "selfcheck",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "assertion bundles two findings (e.g. 'reduces memory and improves accuracy')",
+      "symptom": "atomicity checks raise compound_predicate/contrast_bundled and the binder often cannot find one span carrying both, yielding unsupported instead of a false success",
+      "evidence_artifact": "selfcheck",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "value exists only inside a table or figure",
+      "symptom": "only table_region or caption evidence is available; the record is flagged and the value needs a visual check, it is never reported as a direct sentence quote",
+      "evidence_artifact": "selfcheck",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "paper metadata (authors/year/identifier) is not on page 1 in parsable form",
+      "symptom": "provenance_incomplete flag and uncertainty item; no DOI or author is fabricated",
+      "evidence_artifact": "selfcheck",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "case output_contract uses field names unrelated to claims",
+      "symptom": "export leaves the field out and reports status=partial with the field named in uncertainty rather than inventing content",
+      "evidence_artifact": "selfcheck",
+      "evidence_trace": "trace/trace.jsonl"
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "binding coverage threshold",
+      "value": 0.55,
+      "note": "review trigger, not a truth oracle; lowering it hides weak evidence, raising it rejects paraphrased support"
+    },
+    {
+      "param": "atomicity word limit",
+      "value": 45,
+      "note": "heuristic; a reviewer can override with a recorded rationale"
+    },
+    {
+      "param": "duplicate similarity threshold",
+      "value": 0.85,
+      "note": "Jaccard on content tokens"
+    }
+  ],
+  "notes": "This bundle is a Skill-authoring submission. deviations_from_paper is intentionally empty: the skill is not a reproduction of numeric paper results, so no paper target values are claimed or scored here. The characterization documents the skill's operating envelope and failure modes instead."
+}

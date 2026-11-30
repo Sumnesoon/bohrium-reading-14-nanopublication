@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://w3id.org/skills/nanopublication-claims/claim.schema.json",
+  "title": "Nanopublication assertion record",
+  "description": "One atomic, evidence-bound scientific assertion. Emitted one per line in claims.jsonl and as an array in result.json.claims.",
+  "type": "object",
+  "required": [
+    "claim_id", "text", "language", "claim_type", "assertion_strength",
+    "polarity", "subject", "relation", "object", "qualifiers", "evidence",
+    "provenance", "identifiers", "confidence", "flags", "status", "generated_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "claim_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]+$"},
+    "text": {"type": "string", "minLength": 8},
+    "language": {"type": "string", "enum": ["en", "zh", "de", "fr", "es", "ja", "other"]},
+    "claim_type": {
+      "type": "string",
+      "enum": ["empirical_result", "comparative", "methodological", "definitional", "ablation", "limitation", "background"]
+    },
+    "assertion_strength": {"type": "string", "enum": ["reported", "inferred", "hedged"]},
+    "polarity": {"type": "string", "enum": ["positive", "negative", "neutral"]},
+    "subject": {
+      "type": "object",
+      "required": ["label", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": ["method", "model", "system", "dataset", "metric", "phenomenon", "theory", "task", "setting", "component", "result", "claim"]
+        },
+        "mention": {"type": "string"}
+      }
+    },
+    "relation": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {"type": "string", "description": "One id from assets/relations.json"},
+        "surface": {"type": "string", "description": "The paper's own wording"}
+      }
+    },
+    "object": {
+      "type": "object",
+      "required": ["label", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "type": {
+          "type": "string",
+          "enum": ["method", "model", "system", "dataset", "metric", "phenomenon", "theory", "task", "setting", "component", "result", "value", "quantity", "limitation", "claim"]
+        },
+        "value": {"type": "string"},
+        "comparator": {"type": "string", "enum": ["higher", "lower", "equal", "versus", "none"]}
+      }
+    },
+    "qualifiers": {"type": "object", "description": "Scope: model, dataset, metric, task, context, budget, condition, notes"},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "quote", "page", "char_start", "char_end", "block_id", "evidence_kind", "support_type", "verification"],
+        "additionalProperties": true,
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "quote": {"type": "string", "minLength": 8},
+          "page": {"type": "integer", "minimum": 1},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 0},
+          "block_id": {"type": "string"},
+          "section": {"type": "string"},
+          "location": {"type": "string"},
+          "evidence_kind": {"type": "string", "enum": ["sentence", "caption", "table_region"]},
+          "support_type": {"type": "string", "enum": ["direct", "indirect", "insufficient"]},
+          "verification": {"type": "string", "enum": ["verified", "unverified"]},
+          "support_check": {
+            "type": "object",
+            "properties": {
+              "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+              "sentence_coverage": {"type": "number", "minimum": 0, "maximum": 1},
+              "matched_tokens": {"type": "integer"},
+              "missing_tokens": {"type": "array", "items": {"type": "string"}},
+              "numbers_matched": {"type": "array", "items": {"type": "string"}},
+              "numbers_missing": {"type": "array", "items": {"type": "string"}}
+            }
+          },
+          "quote_matches_page_text": {"type": "boolean"}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["paper_id", "title", "authors", "year", "identifier", "pdf_sha256", "source"],
+      "additionalProperties": true,
+      "properties": {
+        "paper_id": {"type": "string"},
+        "title": {"type": "string"},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "identifier": {"type": "string"},
+        "version": {"type": "string"},
+        "pdf_sha256": {"type": "string", "pattern": "^([0-9a-f]{64})?$"},
+        "page": {"type": ["integer", "null"]},
+        "source": {"type": "string"}
+      }
+    },
+    "identifiers": {
+      "type": "object",
+      "required": ["nanopub_id", "assertion_id"],
+      "properties": {
+        "nanopub_id": {"type": "string"},
+        "assertion_id": {"type": "string"}
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": ["level", "basis"],
+      "properties": {
+        "level": {"type": "string", "enum": ["high", "medium", "low"]},
+        "basis": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "flags": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string", "enum": ["supported", "partially_supported", "unsupported", "unverifiable"]},
+    "generated_at": {"type": "string"}
+  }
+}

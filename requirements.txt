@@ -1,0 +1,5 @@
+# No third-party dependency is required: the skill runs on the Python 3.8+ standard library.
+# Optional, improves PDF text quality when present (auto-detected by `nanopub_tool.py doctor`):
+#   pypdf>=3.0
+#   pymupdf>=1.23
+# The built-in extractor handles FlateDecode streams and ToUnicode CMaps and is used as a fallback.
