@@ -10,11 +10,20 @@
 |---|---|
 | Skill 包（提交物） | [submission/](submission) — 20 个文件，237 KB（限制：≤50 文件 / 单文件 500 KB / 总 2 MB） |
 | 平台 API 包（记录用，未达 worker） | [submission-package.zip](submission-package.zip) — 34 条目，98 KB |
-| Harbor 正式提交 | [harbor-submission/](harbor-submission) — CLI 打包 1.52 MB / 55 条目，含 `outputs/SKILL.md` 与真实会话 trace；回执见 `submit-receipt.json` |
+| Harbor 正式提交 | [harbor-submission/](harbor-submission) — CLI 打包，含 `outputs/SKILL.md` 与真实会话 trace；回执见 `submit-receipt.json` |
 | 真实论文演示运行（非正式案例） | [runs/demo](runs/demo) — 7 条断言 / 6 条 direct 支撑 / 0 error |
 | GitHub 公开仓库 | https://github.com/Sumnesoon/bohrium-reading-14-nanopublication |
 | 平台挑战 | https://play.bohrium.com/challenge/product-arena-09-0e8befd4 |
-| 正式提交 attempt | **`129862`**（CLI → Harbor evaluation worker，`workerStatus=queued`；旧 attempt `129468` 走平台 API，worker 未收到包，已作废） |
+| 正式提交 attempt | **`130909`**（已进 worker，`evaluating`）与 **`130913`**（同内容修复版，排队）；`129862` 因 `VERSION` 无扩展名被预检拒绝，`129468` 走平台 API 未达 worker |
+
+## 预检修复记录
+
+- 第 1 次（平台 API，attempt 129468）：worker 从未收到包。
+- 第 2 次（CLI，attempt 129862）：预检报 `outputs/VERSION`、`results/VERSION` 属于不支持的 Skill resource 类型（无扩展名的文件）。
+- 修复：`VERSION` → `VERSION.txt`、`LICENSE` → `LICENSE.txt`，同步更新 `SKILL.md`/`check_package.py`/`self_test.py`/`README` 与 `manifest.json`；重新跑 50 项自测（50/50）与包检查（0 error）。
+- 第 3 次（CLI，attempt 130909 / 130913）：`outputs/` 下全部为 `.md`/`.json`/`.py`/`.txt`，bundle sha256 `428f4ebd…f3ca57a`，已进入 worker 评测。
+
+> 经验：提交目录里所有文件都必须带受支持的扩展名；`VERSION`、`LICENSE` 这类无扩展名文件会被预检直接拒绝。
 
 ## 提交路线（重要）
 
