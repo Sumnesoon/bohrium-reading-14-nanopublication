@@ -1,0 +1,19 @@
+{
+  "paper_id": "paper",
+  "title": "RefreshKV: Updating Small KV Cache During Long-form Generation",
+  "authors": [
+    "Fangyuan Xu",
+    "Tanya Goyal",
+    "Eunsol Choi"
+  ],
+  "year": 2024,
+  "identifier": "arXiv:2411.05787v2",
+  "version": "2",
+  "pdf_path": "paper.pdf",
+  "pdf_sha256": "429909b428d429c722b1fc4f18a4e724ecf8e7b13184149aa7578455a35328cf",
+  "pages": 16,
+  "extracted_chars": 59723,
+  "metadata_source": "first-page heuristics",
+  "warnings": [],
+  "backend": "pypdf"
+}

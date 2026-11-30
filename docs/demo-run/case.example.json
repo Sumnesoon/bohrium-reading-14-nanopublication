@@ -1,0 +1,16 @@
+{
+  "case_id": "demo-recycled-attention-2411-05787",
+  "title": "DEMO (self-authored, not an official case): atomic claims from RefreshKV",
+  "language": "en",
+  "materials": {"paper": "input/paper.pdf"},
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "summary": {"type": "string", "description": "200-300 word summary of the paper grounded in claims"},
+      "key_results": {"type": "array", "description": "atomic empirical claims with claim_ids", "items": {"type": "object", "properties": {"claim": {"type": "string"}, "claim_ids": {"type": "array", "items": {"type": "string"}}}}},
+      "limitations": {"type": "array", "items": {"type": "string"}, "description": "author-reported limitations only"},
+      "evidence": {"type": "array", "description": "claim_ids with evidence quotes"}
+    },
+    "required": ["summary", "key_results", "limitations", "evidence"]
+  }
+}

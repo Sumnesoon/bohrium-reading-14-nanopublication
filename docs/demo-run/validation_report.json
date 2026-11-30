@@ -1,0 +1,47 @@
+{
+  "case_id": "demo-recycled-attention-2411-05787",
+  "generated_at": "2026-11-30T11:55:12Z",
+  "skill": {
+    "name": "nanopublication-claims",
+    "version": "1.0.0"
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "no_evidence",
+      "claim_id": "np-c007"
+    }
+  ],
+  "checks": [
+    {
+      "check": "contract_fields_present",
+      "missing": [],
+      "required": [
+        "summary",
+        "key_results",
+        "limitations",
+        "evidence"
+      ],
+      "auto_derivable": []
+    },
+    {
+      "check": "claims_present",
+      "count": 7
+    },
+    {
+      "check": "evidence_pages",
+      "count": 4
+    },
+    {
+      "check": "support_mix",
+      "direct": 6,
+      "partial": 0,
+      "unsupported": 1
+    }
+  ],
+  "counts": {
+    "errors": 0,
+    "warnings": 1,
+    "claims": 7
+  }
+}

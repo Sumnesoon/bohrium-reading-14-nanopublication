@@ -1,0 +1,8 @@
+{
+  "items": [
+    "Limitations list is the union of the paper's Limitations section; some sub-clauses were condensed without changing their scope.",
+    "some assertions are flagged unsupported; see validation_report.json",
+    "1 validation warnings remain (see validation_report.json)"
+  ],
+  "updated_at": "2026-11-30T11:55:12Z"
+}
