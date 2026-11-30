@@ -1,0 +1,34 @@
+{
+  "attempt_id": 129862,
+  "submitted_at_utc": "2026-11-30T13:25:29Z",
+  "route": "playground submit (CLI) -> Harbor evaluation worker",
+  "why_not_platform_api": "The earlier platform-API upload (attempt 129468) never reached the evaluation worker; the platform reported 'bundle missing'. This challenge is a Harbor skill task, so the bundle has to go through the CLI, which creates the attempt and uploads the bundle to the worker.",
+  "command": "playground submit --challenge-id product-arena-09-0e8befd4 --outputs D:\\波尔\\bohrium\\reading-14\\submission --trace dsh_conversation.jsonl --model deepseek-v4.1-flash-1017 --harness deepseek-harness --bundle-out playground-arm.zip",
+  "bundle": {
+    "file": "playground-arm.zip",
+    "bytes": 1522164,
+    "sha256": "c16f9ea8b9e2dccf05bfdabab0a6e49ba980effdd7a7e74c0737da7ef7c95b08",
+    "entries": 55,
+    "skill_entries": [
+      "outputs/SKILL.md",
+      "results/SKILL.md",
+      "outputs/scripts/nanopub_tool.py"
+    ],
+    "native_trace": "native_trace/dsh_conversation.jsonl",
+    "raw_messages": "raw_messages.jsonl"
+  },
+  "trace": {
+    "file": "dsh_conversation.jsonl",
+    "events": 335,
+    "format": "conversation-record JSONL exported from the real DeepSeek Harness session log (session-f9a7db5a, DSH v4 session format, zstd-compressed store)",
+    "validated": "playground trace validate -> jsonl_events 335, usable_events 335, valid true"
+  },
+  "observed_after_submit": {
+    "status": "submitted",
+    "scoringState.workerStatus": "queued",
+    "scoringQueue.stage": "queued",
+    "scoringQueue.queuePosition": 920,
+    "scoringQueue.workerReceivedAt": null,
+    "note": "Queued at the Harbor worker. Reception and grading are asynchronous; check with `playground status --attempt-id 129862`."
+  }
+}

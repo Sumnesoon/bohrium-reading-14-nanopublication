@@ -9,11 +9,18 @@
 | 内容 | 路径 |
 |---|---|
 | Skill 包（提交物） | [submission/](submission) — 20 个文件，237 KB（限制：≤50 文件 / 单文件 500 KB / 总 2 MB） |
-| 提交包（已上传平台） | [submission-package.zip](submission-package.zip) — 34 条目，98 KB，bundle `ready`、completeness 1.0 |
+| 平台 API 包（记录用，未达 worker） | [submission-package.zip](submission-package.zip) — 34 条目，98 KB |
+| Harbor 正式提交 | [harbor-submission/](harbor-submission) — CLI 打包 1.52 MB / 55 条目，含 `outputs/SKILL.md` 与真实会话 trace；回执见 `submit-receipt.json` |
 | 真实论文演示运行（非正式案例） | [runs/demo](runs/demo) — 7 条断言 / 6 条 direct 支撑 / 0 error |
 | GitHub 公开仓库 | https://github.com/Sumnesoon/bohrium-reading-14-nanopublication |
 | 平台挑战 | https://play.bohrium.com/challenge/product-arena-09-0e8befd4 |
-| 正式提交 attempt | `129468`（status=submitted，bundleStatus=ready，traceCount=13） |
+| 正式提交 attempt | **`129862`**（CLI → Harbor evaluation worker，`workerStatus=queued`；旧 attempt `129468` 走平台 API，worker 未收到包，已作废） |
+
+## 提交路线（重要）
+
+第一次用平台 API（`POST /api/challenges/{id}/attempts` → `/bundle` → `/submit`）创建了 attempt 129468，平台侧 `bundleStatus=ready`，但**评测 worker 没收到包**，回执为「bundle missing / 未评测」。原因是本题是 Harbor 技能题：平台 API 只登记平台侧 bundle，只有 `playground submit`（CLI）才会把包上传给 Harbor evaluation worker。
+
+第二次改用 CLI 正式提交：用真实 DeepSeek Harness 会话导出的 conversation-record JSONL（335 事件，`playground trace validate` 通过）作为 trace，`--outputs submission` 打包，得到 attempt **129862**，平台返回 `scoringState.workerStatus=queued`、`scoringQueue.stage=queued`，包已进入 worker 队列（位次约 920，异步接收）。
 
 ## Skill 解决什么
 

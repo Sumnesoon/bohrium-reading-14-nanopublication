@@ -28,6 +28,9 @@ HTML to TSV for Llama-3.1-8B"* it produces one assertion record with:
   platform for attempt `129468` (34 entries, `ready`, completeness 1.0).
 - `docs/SUBMISSION-REPORT-zh.md` — Chinese submission report (deliverables, mechanism,
   evidence, self-check results, honest boundaries).
+- `harbor-submission/` — the exact ARM bundle submitted through the Playground CLI to the
+  Harbor evaluation worker (attempt `129862`), the exported DSH session trace used as the
+  trajectory, and the submission receipt.
 - `docs/demo-run/` — outputs of a real run on a **non-case** paper (arXiv:2411.05787v2),
   included only as evidence that the chain works end to end.
 - Platform challenge: <https://play.bohrium.com/challenge/product-arena-09-0e8befd4>
