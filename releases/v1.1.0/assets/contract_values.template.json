@@ -1,0 +1,20 @@
+{
+  "_comment": "Template for work/contract_values.json. Keys must match the case's output_contract.properties; delete every key the case does not require. Values must be grounded in claims.jsonl - claim_ids must exist, quotes must come from evidence.",
+  "summary": "<200-400 word summary that only restates the assertions in claims.jsonl; no new facts>",
+  "key_results": [
+    {
+      "claim": "<one assertion as a sentence>",
+      "claim_ids": ["np-c001"]
+    }
+  ],
+  "limitations": [
+    "<only limitations the paper itself states, each traceable to a claim or a quoted sentence>"
+  ],
+  "evidence": [
+    {
+      "claim_id": "np-c001",
+      "page": 1,
+      "quote": "<verbatim evidence quote>"
+    }
+  ]
+}
